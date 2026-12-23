@@ -5,7 +5,7 @@ ROOT_DIR="/home/antigravity"
 APK_DIR="${ROOT_DIR}/android-apk"
 BUILD_DIR="${APK_DIR}/build"
 DIST_DIR="${ROOT_DIR}/dist"
-OUT_APK="${DIST_DIR}/sahayak-ai-v4.0.apk"
+OUT_APK="${DIST_DIR}/sahayak-ai-v4.1.apk"
 
 SDK_DIR="${ANDROID_HOME:-/opt/android-sdk}"
 BUILD_TOOLS="${SDK_DIR}/build-tools/35.0.0"

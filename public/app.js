@@ -163,6 +163,9 @@
   };
 
   const PHRASE_DICT = [
+    ['नमस्ते', 'Hello / Greetings'], ['हेलो', 'Hello'], ['धन्यवाद', 'Thank you'], ['शुक्रिया', 'Thank you'],
+    ['आप कैसे हैं', 'How are you?'], ['मैं ठीक हूँ', 'I am fine'], ['मेरा नाम', 'My name is'],
+    ['मुझे मदद चाहिए', 'I need help'], ['आज का समय', 'current time'], ['कल मिलते हैं', 'See you tomorrow'],
     ['namaste', 'Hello'], ['kaise ho', 'how are you'], ['main theek hoon', 'I am fine'],
     ['aapka naam kya hai', 'what is your name'], ['mera naam', 'my name is'],
     ['dhanyawad', 'thank you'], ['shukriya', 'thank you'], ['maaf kijiye', 'excuse me / sorry'],
@@ -171,8 +174,11 @@
     ['meeting schedule karni hai', 'need to schedule a meeting'], ['chhutti chahiye', 'need a day off'],
     ['kaam ho gaya', 'the work is done'], ['thoda wait karo', 'please wait a moment'],
     ['madad chahiye', 'need help'], ['samajh gaya', 'understood'], ['bahut accha', 'very good'],
-    ['good morning', 'Suprabhat'], ['thank you', 'Dhanyawad'], ['how are you', 'Kaise ho?'],
-    ['congratulations', 'Badhai ho!'], ['happy birthday', 'Janamdin mubarak ho!'],
+    ['paisa', 'money'], ['ghar', 'home'], ['paani', 'water'], ['khana', 'food'], ['dost', 'friend'],
+    ['good morning', 'Suprabhat'], ['good night', 'Shubh ratri'], ['thank you', 'Dhanyawad'],
+    ['how are you', 'Kaise ho?'], ['i am fine', 'Main theek hoon'], ['where are you', 'Kahan ho?'],
+    ['please help me', 'Kripya meri madad karein'], ['congratulations', 'Badhai ho!'],
+    ['happy birthday', 'Janamdin mubarak ho!'], ['sorry', 'Maaf kijiye'],
   ];
 
   const QUIZ_BANK = [
@@ -189,13 +195,48 @@
     'Teacher: "Homework kyun nahi kiya?"\nStudent: "Sir, light chali gayi thi."\nTeacher: "To mombatti jala lete!"\nStudent: "Matchis nahi thi."\nTeacher: "Kyun?"\nStudent: "Pooja room mein thi, main naha kar nahi gaya tha!" 😄',
     'Programmer ka doctor se sawaal:\n"Doctor saab, neend nahi aati."\nDoctor: "Sojao aur bugs mat socho."\nProgrammer: "Par neend na aana bhi toh ek bug hai!" 💻',
     'Why do programmers prefer dark mode?\nBecause light attracts bugs! 🐛',
+    'Biwi: "Suno ji, mujhe shopping pe le chalo."\nPati: "Budget dekh kar..."\nBiwi: "Achha theek hai, main akele chali jaati hoon."\nPati: "Chalo, budget se zyada zaroori sukoon hai!" 😂',
   ];
 
   const SHAYARI = [
     'Manzil unhi ko milti hai, jinke sapno mein jaan hoti hai,\nPankhon se kuch nahi hota, hauslon se udaan hoti hai. ✨',
     'Waqt lagta hai par badalta zaroor hai,\nMehnat ka phal meetha milta zaroor hai. 🌟',
     'Chalte raho apne raaste par bina ruke,\nKal ki kamyabi aaj ki mehnat se hi banti hai. 🚀',
+    'Koshish karne walon ki kabhi haar nahi hoti,\nLehron se dar kar nauka paar nahi hoti. 🌊',
   ];
+
+  const RIDDLES = [
+    '**Paheli:** Aisi kaunsi cheez hai jo jitni baantoge, utni badhegi?\n- **Jawab:** Gyaan (Knowledge)! 🧠',
+    '**Paheli:** Bina pair ke chalta hai, bina haath ke maarta hai — batao kya?\n- **Jawab:** Samay (Waqt)! ⏰',
+    '**Paheli:** Subah char pair, dopahar do pair, shaam teen pair — kaun?\n- **Jawab:** Insaan (bachpan, jawani, budhapa)! 🤔',
+  ];
+
+  const FULL_FORMS = {
+    html: 'HyperText Markup Language — web pages ka structure banane ke liye.',
+    css: 'Cascading Style Sheets — web pages ki styling aur layout ke liye.',
+    js: 'JavaScript — websites mein interactivity aur logic add karne ke liye.',
+    api: 'Application Programming Interface — do apps/servers ke beech data exchange ka zariya.',
+    http: 'HyperText Transfer Protocol — web browser aur server ke beech communication.',
+    https: 'HyperText Transfer Protocol Secure — encrypted aur safe web connection.',
+    sql: 'Structured Query Language — relational databases query karne ke liye.',
+    ram: 'Random Access Memory — fast temporary memory jo running apps rakhti hai.',
+    cpu: 'Central Processing Unit — computer ka brain.',
+    json: 'JavaScript Object Notation — lightweight data format.',
+    pdf: 'Portable Document Format — fixed layout documents.',
+    url: 'Uniform Resource Locator — web address.',
+    ai: 'Artificial Intelligence — machines jo smart tasks karti hain.',
+    gst: 'Goods and Services Tax — Bharat ka unified indirect tax (1 July 2017 se).',
+    upi: 'Unified Payments Interface — instant mobile bank transfer system.',
+    isro: 'Indian Space Research Organisation — headquarters: Bengaluru.',
+  };
+
+  const WMO_CODES = {
+    0: 'Clear sky ☀️', 1: 'Mainly clear 🌤️', 2: 'Partly cloudy ⛅', 3: 'Overcast ☁️',
+    45: 'Foggy 🌫️', 48: 'Rime fog 🌫️', 51: 'Light drizzle 🌦️', 53: 'Drizzle 🌦️',
+    55: 'Dense drizzle 🌧️', 61: 'Light rain 🌦️', 63: 'Moderate rain 🌧️', 65: 'Heavy rain 🌧️',
+    71: 'Light snow ❄️', 73: 'Snowfall ❄️', 80: 'Rain showers 🌦️', 81: 'Moderate showers 🌧️',
+    82: 'Heavy showers ⛈️', 95: 'Thunderstorm ⛈️',
+  };
 
   const WAKE_WORD_RE = /\b(?:hey|hay|suno|hello|ok|okay)\s+(?:sahayak|sayak|sahayek|shayak|assistant)\b/i;
 
@@ -1239,7 +1280,8 @@
         out.push(step);
       }
     }
-    return { text: `### ${macro.trigger}\n${out.join('\n\n')}`, source: 'Voice Macro' };
+    const prettyTitle = String(macro.trigger || '').replace(/\b\w/g, (c) => c.toUpperCase());
+    return { text: `### ${prettyTitle}\n${out.join('\n\n')}`, source: 'Voice Macro' };
   }
 
   function renderMacros() {
@@ -1436,16 +1478,18 @@
       return { text: follow.text, source: 'Smart Context' };
     }
 
-    // Memory: user name
-    const nameMatch = activeText.match(/(?:mera\s+naam|my\s+name\s+is)\s+([A-Za-z\u0900-\u097F]{2,25})(?:\s+hai)?/i);
+    // Memory: user name (Roman + Devanagari)
+    const nameMatch = activeText.match(/(?:mera\s+naam|my\s+name\s+is|मेरा\s+नाम)\s+([A-Za-z\u0900-\u097F]{2,25})(?:\s+(?:hai|है))?/i);
     if (nameMatch) {
       state.prefs.userName = nameMatch[1]; saveJson(STORAGE_KEYS.prefs, state.prefs);
       if ($('#user-name-input')) $('#user-name-input').value = state.prefs.userName;
       renderMessages(); renderVaLog();
-      return { text: `Yaad rakh liya, **${state.prefs.userName}**! 😊`, source: 'Memory' };
+      const msg = language === 'hindi' ? `याद रख लिया, **${state.prefs.userName}**! 😊` : language === 'english' ? `Got it! I'll remember your name, **${state.prefs.userName}**! 😊` : `Yaad rakh liya, **${state.prefs.userName}**! 😊`;
+      return { text: msg, source: 'Memory' };
     }
-    if (/mera\s+naam\s+kya|what\s+is\s+my\s+name/i.test(activeLow)) {
-      return { text: state.prefs.userName ? `Aapka naam **${state.prefs.userName}** hai! 😄` : 'Mujhe abhi aapka naam nahi pata. Bolo: *"Mera naam Rahul hai"*.', source: 'Memory' };
+    if (/mera\s+naam\s+kya|what\s+is\s+my\s+name|मेरा\s+नाम\s+क्या/i.test(activeLow)) {
+      if (state.prefs.userName) return { text: language === 'hindi' ? `आपका नाम **${state.prefs.userName}** है! 😄` : `Aapka naam **${state.prefs.userName}** hai! 😄`, source: 'Memory' };
+      return { text: language === 'hindi' ? 'मुझे अभी आपका नाम नहीं पता। लिखें: *"मेरा नाम राहुल है"*।' : 'Mujhe abhi aapka naam nahi pata. Bolo: *"Mera naam Rahul hai"*.', source: 'Memory' };
     }
     const greetName = state.prefs.userName ? `, ${state.prefs.userName}` : '';
 
@@ -1812,38 +1856,126 @@
       } catch (e) { return { text: `Regex error: ${e.message}`, source: 'Regex Tool' }; }
     }
 
-    // Optional no-key server APIs
-    if (activeLow.startsWith('/weather ')) {
+    // Helper: free no-API-key Weather, Wikipedia & Dictionary (works in BOTH web server & Android APK file://!)
+    const isHttpOrigin = () => location.protocol === 'http:' || location.protocol === 'https:';
+    const hasDevanagari = (s) => /[\u0900-\u097F]/.test(String(s || ''));
+    const replyLang = hasDevanagari(activeText) || language === 'hindi' ? 'hindi' : language === 'english' ? 'english' : 'hinglish';
+
+    async function fetchFreeWeather(rawCity) {
+      const city = String(rawCity || '').trim().slice(0, 80);
+      if (!city) return { text: 'City ka naam dein (e.g. `Delhi ka mausam` ya `/weather Mumbai`).', source: 'Weather' };
       try {
-        const r = await fetch(`/api/weather?city=${encodeURIComponent(activeText.slice(9).trim())}`);
-        const d = await r.json();
-        if (!r.ok) return { text: d.error || 'Weather unavailable.', source: 'Weather' };
-        return { text: `### Weather — ${d.location}\n- Temp: **${d.current.temperature_2m}${d.units.temperature_2m}** · Humidity: ${d.current.relative_humidity_2m}%`, source: 'Weather' };
-      } catch { return { text: 'Live weather abhi unreachable hai.', source: 'Weather' }; }
-    }
-    if (activeLow.startsWith('/wiki ')) {
+        if (isHttpOrigin()) {
+          const r = await fetch(`/api/weather?city=${encodeURIComponent(city)}`);
+          if (r.ok) {
+            const d = await r.json();
+            const cond = WMO_CODES[d.current?.weather_code] || '';
+            return { text: `### Weather — ${d.location}\n- Temp: **${d.current.temperature_2m}${d.units.temperature_2m}**${cond ? ` · ${cond}` : ''}\n- Humidity: **${d.current.relative_humidity_2m}%** · Wind: **${d.current.wind_speed_10m ?? '—'} km/h**`, source: 'Weather' };
+          }
+        }
+      } catch {}
       try {
-        const r = await fetch(`/api/wiki?q=${encodeURIComponent(activeText.slice(6).trim())}`);
-        const d = await r.json();
-        if (!r.ok) return { text: d.error || 'Summary nahi mili.', source: 'Wikipedia' };
-        return { text: `### ${d.title}\n${d.extract}${d.url ? `\n\n[Read more](${d.url})` : ''}`, source: 'Wikipedia' };
-      } catch { return { text: 'Wikipedia abhi unreachable hai.', source: 'Wikipedia' }; }
-    }
-    if (activeLow.startsWith('/define ')) {
-      try {
-        const r = await fetch(`/api/dict?word=${encodeURIComponent(activeText.slice(8).trim())}`);
-        const d = await r.json();
-        if (!r.ok) return { text: d.error || 'Word nahi mila.', source: 'Dictionary' };
-        return { text: `### ${d.word}\n` + d.meanings.map((m) => `**${m.partOfSpeech}:** ${m.definitions[0]?.definition || ''}`).join('\n'), source: 'Dictionary' };
-      } catch { return { text: 'Dictionary abhi unreachable hai.', source: 'Dictionary' }; }
+        const gUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`;
+        const gRes = await fetch(gUrl, { signal: AbortSignal.timeout(7000) });
+        const gData = await gRes.json();
+        const place = gData?.results?.[0];
+        if (!place) return { text: `"${city}" city nahi mili. Dusra naam try karein.`, source: 'Weather' };
+        const wUrl = `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&timezone=auto`;
+        const wRes = await fetch(wUrl, { signal: AbortSignal.timeout(7000) });
+        const wData = await wRes.json();
+        const cur = wData?.current;
+        if (!cur) throw new Error('No forecast');
+        const loc = [place.name, place.admin1, place.country].filter(Boolean).join(', ');
+        const cond = WMO_CODES[cur.weather_code] || '';
+        return { text: `### Weather — ${loc}\n- Temp: **${cur.temperature_2m}${wData.current_units?.temperature_2m || '°C'}** (Feels like ${cur.apparent_temperature}°C)${cond ? `\n- Condition: **${cond}**` : ''}\n- Humidity: **${cur.relative_humidity_2m}%** · Wind: **${cur.wind_speed_10m} km/h**`, source: 'Weather' };
+      } catch { return { text: 'Live weather abhi unreachable hai. Internet connection check karein.', source: 'Weather' }; }
     }
 
-    // Fun, Quiz & Direct Math
-    if (activeLow === '/quiz' || /quiz/i.test(activeLow)) return { text: askNextQuiz(), source: 'Quiz Master' };
-    if (/joke|hasao|chutkula/i.test(activeLow)) return { text: JOKES[Math.floor(Math.random() * JOKES.length)], source: 'Fun Mode' };
-    if (/shayari|quote|motivat/i.test(activeLow)) return { text: SHAYARI[Math.floor(Math.random() * SHAYARI.length)], source: 'Shayari' };
-    if (/toss|coin\s*flip/i.test(activeLow)) return { text: `🪙 Coin Toss: **${Math.random() < 0.5 ? 'Heads (Chit)' : 'Tails (Pat)'}**!`, source: 'Fun Mode' };
-    if (/dice|ludo/i.test(activeLow)) return { text: `🎲 Dice Rolled: **${Math.floor(Math.random() * 6) + 1}**`, source: 'Fun Mode' };
+    async function fetchFreeWiki(rawTopic) {
+      const q = String(rawTopic || '').trim().slice(0, 100);
+      if (!q) return null;
+      const wikiHost = hasDevanagari(q) || language === 'hindi' ? 'hi.wikipedia.org' : 'en.wikipedia.org';
+      const tryDirectSummary = async (host, title) => {
+        const res = await fetch(`https://${host}/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/\s+/g, '_'))}`, { signal: AbortSignal.timeout(7000) });
+        if (!res.ok) return null;
+        const d = await res.json();
+        if (!d?.extract || d.type === 'disambiguation') return null;
+        const rawUrl = d.content_urls?.desktop?.page || '';
+        const safeUrl = /^https:\/\//i.test(rawUrl) ? rawUrl : '';
+        return { title: d.title, extract: d.extract, url: safeUrl };
+      };
+      try {
+        if (isHttpOrigin() && wikiHost === 'en.wikipedia.org') {
+          const r = await fetch(`/api/wiki?q=${encodeURIComponent(q)}`);
+          if (r.ok) {
+            const d = await r.json();
+            if (d?.extract) return { text: `### ${d.title}\n${d.extract}${d.url ? `\n\n[Read more](${d.url})` : ''}`, source: 'Wikipedia' };
+          }
+        }
+      } catch {}
+      try {
+        let hit = await tryDirectSummary(wikiHost, q);
+        if (!hit && wikiHost === 'hi.wikipedia.org') hit = await tryDirectSummary('en.wikipedia.org', q);
+        if (!hit) {
+          const sRes = await fetch(`https://${wikiHost}/w/api.php?action=opensearch&origin=*&limit=1&search=${encodeURIComponent(q)}`, { signal: AbortSignal.timeout(7000) });
+          const sData = await sRes.json();
+          const bestTitle = sData?.[1]?.[0];
+          if (bestTitle) hit = await tryDirectSummary(wikiHost, bestTitle);
+        }
+        if (hit) return { text: `### ${hit.title}\n${hit.extract}${hit.url ? `\n\n[Read more](${hit.url})` : ''}`, source: wikiHost.startsWith('hi.') ? 'Hindi Wiki' : 'Wikipedia' };
+      } catch {}
+      return null;
+    }
+
+    async function fetchFreeDict(rawWord) {
+      const word = String(rawWord || '').trim().replace(/[^a-zA-Z-]/g, '');
+      if (!word) return { text: 'Valid English word dein (e.g. `/define resilience`).', source: 'Dictionary' };
+      try {
+        if (isHttpOrigin()) {
+          const r = await fetch(`/api/dict?word=${encodeURIComponent(word)}`);
+          if (r.ok) {
+            const d = await r.json();
+            return { text: `### ${d.word}${d.phonetic ? ` (${d.phonetic})` : ''}\n` + d.meanings.map((m) => `- **${m.partOfSpeech}:** ${m.definitions[0]?.definition || ''}`).join('\n'), source: 'Dictionary' };
+          }
+        }
+      } catch {}
+      try {
+        const resp = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`, { signal: AbortSignal.timeout(7000) });
+        if (!resp.ok) return { text: `"${word}" dictionary mein nahi mila.`, source: 'Dictionary' };
+        const data = await resp.json();
+        const entry = data?.[0];
+        if (!entry) return null;
+        const lines = (entry.meanings || []).slice(0, 3).map((m) => `- **${m.partOfSpeech}:** ${m.definitions?.[0]?.definition || ''}${m.definitions?.[0]?.example ? ` (*"${m.definitions[0].example}"*)` : ''}`);
+        return { text: `### ${entry.word}${entry.phonetic ? ` (${entry.phonetic})` : ''}\n${lines.join('\n')}`, source: 'Dictionary' };
+      } catch { return { text: 'Dictionary abhi unreachable hai. Internet check karein.', source: 'Dictionary' }; }
+    }
+
+    // Explicit free online slash commands (now APK-compatible!)
+    if (activeLow.startsWith('/weather ')) return await fetchFreeWeather(activeText.slice(9));
+    if (activeLow.startsWith('/wiki ')) {
+      const w = await fetchFreeWiki(activeText.slice(6));
+      return w || { text: `"${activeText.slice(6).trim()}" par summary nahi mili (ya internet offline hai).`, source: 'Wikipedia' };
+    }
+    if (activeLow.startsWith('/define ')) return await fetchFreeDict(activeText.slice(8));
+
+    // Devanagari Date/Time quick support
+    if (/समय\s*(?:क्या|बताओ)|टाइम\s*(?:क्या|बताओ)|कितने\s*बजे/.test(activeText)) {
+      return { text: `अभी इंडिया (IST) में समय है: **${getIstTime()}**\n📅 ${getIstDate()}`, source: 'Clock' };
+    }
+    if (/आज\s*की\s*तारीख|तारीख\s*बताओ|कौन\s*सा\s*दिन/.test(activeText)) {
+      return { text: `आज की तारीख: **${getIstDate()}**`, source: 'Calendar' };
+    }
+    if (/मदद|सहायता|क्या\s*कर\s*सकते\s*हो/.test(activeText)) {
+      return { text: `### मैं आपकी क्या मदद कर सकता हूँ?\n- **बातचीत और ज्ञान:** *"दिल्ली का मौसम"*, *"Taj Mahal kya hai"*, *"resilience meaning"*\n- **हिसाब व फाइनेंस:** \`1000 mein 18% GST\`, \`/emi\`, \`/sip\`, \`12 ka pahada\`\n- **लाइफ OS:** \`kharcha add karo 250 chai\`, \`habit status\`, \`Chai 5m timer\`, \`meri report batao\`\n- **कोडिंग व लेखन:** Top bar se **Coding / Writing / Study / Translator** mode chunein ya \`/help\` likhein!`, source: 'Sahayak Guide' };
+    }
+
+    // Fun, Quiz, Riddles & Direct Math
+    if (activeLow === '/quiz' || /quiz|क्विज/i.test(activeLow)) return { text: askNextQuiz(), source: 'Quiz Master' };
+    if (/paheli|riddle|पहेली/i.test(activeLow)) return { text: RIDDLES[Math.floor(Math.random() * RIDDLES.length)], source: 'Fun Mode' };
+    if (/joke|hasao|chutkula|जोक|चुटकुला|हंसाओ|मजाक/i.test(activeLow)) return { text: JOKES[Math.floor(Math.random() * JOKES.length)], source: 'Fun Mode' };
+    if (/shayari|quote|motivat|शायरी|मोटिवेट/i.test(activeLow)) return { text: SHAYARI[Math.floor(Math.random() * SHAYARI.length)], source: 'Shayari' };
+    if (/toss|coin\s*flip|सिक्का/i.test(activeLow)) return { text: `🪙 Coin Toss: **${Math.random() < 0.5 ? 'Heads (Chit)' : 'Tails (Pat)'}**!`, source: 'Fun Mode' };
+    if (/dice|ludo|पासा/i.test(activeLow)) return { text: `🎲 Dice Rolled: **${Math.floor(Math.random() * 6) + 1}**`, source: 'Fun Mode' };
     if (activeLow.startsWith('pick ')) {
       const opts = activeText.slice(5).split(/[,|]/).map((s) => s.trim()).filter(Boolean);
       if (opts.length >= 2) return { text: `Meri choice hai: **${opts[Math.floor(Math.random() * opts.length)]}** 🎯`, source: 'Picker' };
@@ -1856,38 +1988,198 @@
       } catch {}
     }
 
-    // Greetings & Dynamic Writing/Coding
-    if (/^(hi|hello|hey|namaste|salam|hlo|yo)\b/i.test(activeLow) && activeText.length < 25) {
-      return { text: `Namaste${greetName}! Main **Sahayak AI** hoon (100% free, bina API). *"Hey Sahayak"* wake word, follow-up math, multiple timers, ya custom macros try karein!`, source: 'Sahayak Offline' };
+    // Multiplication table: "12 ka pahada", "table of 7", "8 का पहाड़ा"
+    const tblMatch = activeText.match(/(?:table\s+(?:of\s+)?(\d{1,3})|(\d{1,3})\s+(?:ka|का)\s+(?:pahada|पहाड़ा|table))/i);
+    if (tblMatch) {
+      const n = Number(tblMatch[1] || tblMatch[2]);
+      if (Number.isFinite(n) && n > 0 && n <= 999) {
+        const rows = Array.from({ length: 10 }, (_, i) => `- ${n} × ${i + 1} = **${formatINR(n * (i + 1))}**`).join('\n');
+        return { text: `### Table of ${n}\n${rows}`, source: 'Study Helper' };
+      }
     }
-    if (/birthday\s*wish/i.test(activeLow)) {
-      const who = (activeText.match(/(?:for|dost|friend|liye)\s+([A-Za-z]+)/i) || [])[1] || 'mere pyaare dost';
-      return { text: `### Birthday Wish\nJanamdin mubarak ho, **${who}**! 🎂🎉 Khush raho, swasth raho aur har sapna poora ho!`, source: 'Writing Studio' };
+
+    // Full forms lookup ("HTML full form", "API ka full form kya hai")
+    const ffMatch = activeLow.match(/(?:full\s*form\s+(?:of\s+)?([a-z]{2,8})|([a-z]{2,8})\s+(?:ka\s+)?full\s*form)/i);
+    if (ffMatch) {
+      const key = (ffMatch[1] || ffMatch[2]).toLowerCase();
+      if (FULL_FORMS[key]) return { text: `### ${key.toUpperCase()} Full Form\n**${FULL_FORMS[key]}**`, source: 'Study Helper' };
     }
-    if (/leave\s+application|chhutti/i.test(activeLow)) {
-      const reason = (activeText.match(/reason\s+(.+)$/i) || [])[1] || 'personal work';
-      return { text: `### Leave Application\n**Subject:** Request for Leave — [Date]\n\nDear [Name],\nI request leave on **[Date]** due to **${reason}**. Urgent work will be managed beforehand.\n\nRegards,\n${state.prefs.userName || '[Your Name]'}`, source: 'Writing Studio' };
+
+    // Greetings & Natural Small Talk (Roman + Hindi Devanagari!)
+    const greetDeva = /^(?:हेलो|हैलो|हाय|हाई|नमस्ते|नमस्कार|सलाम|राम\s*राम|प्रणाम|सुप्रभात|गुड\s*(?:मॉर्निंग|आफ्टरनून|ईवनिंग|इवनिंग|नाइट))[\s!.,।?]*$/u;
+    const greetLatin = /^(?:hi+|he+l+o+|hey+|hlo+|hii+|namaste|namaskar|salam|salaam|ram\s*ram|pranam|sup|yo|gm|gn|good\s*(?:morning|afternoon|evening|night))[\s!.,?]*$/i;
+    if (greetDeva.test(activeText) || greetLatin.test(activeText)) {
+      const modeTip = mode === 'coding'
+        ? (replyLang === 'hindi' ? 'आप **Coding mode** में हैं — JS, Python, SQL, HTML/CSS, Regex ya Git snippets pooch sakte hain!' : 'Aap **Coding mode** mein hain — JS, Python, SQL, HTML/CSS, Regex ya Git code pooch sakte hain!')
+        : mode === 'writer'
+          ? 'Aap **Writing mode** mein hain — leave application, email, birthday wish, ya Instagram caption likhwa sakte hain!'
+          : mode === 'translator'
+            ? 'Aap **Translator mode** mein hain — koi bhi Hindi/Hinglish/English sentence ya word likhein translate karne ke liye!'
+            : mode === 'study'
+              ? 'Aap **Study mode** mein hain — `12 ka pahada`, `HTML full form`, `quiz`, ya `flashcard` try karein!'
+              : (replyLang === 'hindi' ? 'आज मैं आपकी क्या मदद करूँ? आप सवाल, मौसम, हिसाब, नोट्स, या कोडिंग पूछ सकते हैं!' : 'Aaj kya kaam hai? Aap sawal, mausam, hisab, notes, timers, ya coding kuch bhi pooch sakte hain!');
+      const hello = replyLang === 'hindi' ? `नमस्ते${greetName}! 👋 मैं **Sahayak AI** हूँ।` : replyLang === 'english' ? `Hello${greetName}! 👋 I'm **Sahayak AI**.` : `Namaste${greetName}! 👋 Main **Sahayak AI** hoon.`;
+      return { text: `${hello}\n\n${modeTip}`, source: 'Sahayak Chat' };
+    }
+    if (/kaise\s+ho|kaisi\s+ho|kya\s+haal|how\s+are\s+you|sab\s+theek|कैसे\s*हो|कैसी\s*हो|क्या\s*हाल/i.test(activeText)) {
+      return {
+        text: replyLang === 'hindi'
+          ? `मैं बिल्कुल बढ़िया हूँ${greetName}! 😊 आप बताइए, आज क्या मदद करूँ?`
+          : replyLang === 'english'
+            ? `I'm doing great${greetName}! 😊 How can I help you today?`
+            : `Main bilkul badhiya hoon${greetName}! 😊 Aap batao, aaj kya kaam karein?`,
+        source: 'Sahayak Chat',
+      };
+    }
+    if (/tum\s+kaun\s+ho|aap\s+kaun\s+ho|who\s+are\s+you|tera\s+naam|aapka\s+naam|तुम\s*कौन\s*हो|आप\s*कौन\s*हो|तुम्हारा\s*नाम/i.test(activeText)) {
+      return {
+        text: replyLang === 'hindi'
+          ? `मैं **Sahayak AI** हूँ — आपका फ्री, बिना API वाला स्मार्ट वॉइस असिस्टेंट, लाइफ OS और कोडिंग हेल्पर! 🚀`
+          : `Main **Sahayak AI** hoon — aapka free, bina API wala Voice Assistant, Daily Life OS, aur smart chat helper! 🚀`,
+        source: 'Sahayak Chat',
+      };
+    }
+    if (/kya\s+kar\s+sakte|what\s+can\s+you\s+do|features?\s+batao/i.test(activeLow)) {
+      return {
+        text: `### Sahayak AI v4.1 Capabilities\n- **Smart Chat & Knowledge:** Hindi/Hinglish/English greetings, live weather (*"Delhi ka mausam"*), Wikipedia (*"what is ISRO"*), dictionary (*"meaning of brave"*)\n- **Coding Helper:** JS, Python, SQL, HTML/CSS, Regex, Git snippets & JSON/Base64 tools\n- **Writing Studio:** Leave/Job application, email, wishes, captions\n- **Life OS & Math:** Kharcha/Budget tracker, habits, flashcards, timers, alarms, GST/EMI/SIP/BMI/unit converter\n- **Tip:** Saare commands ke liye \`/help\` type karein!`,
+        source: 'Sahayak Chat',
+      };
+    }
+    if (/^(?:thanks?|thank\s+you|thnx|ty|shukriya|dhanyawad|bahut\s+accha|shabaash|धन्यवाद|शुक्रिया|थैंक्स)[\s!.,।]*$/iu.test(activeText)) {
+      return { text: replyLang === 'hindi' ? `आपका स्वागत है${greetName}! 😊 कोई और मदद चाहिए तो बताएं।` : `Welcome${greetName}! 😊 Aur koi madad chahiye to zaroor batayein.`, source: 'Sahayak Chat' };
+    }
+    if (/^(?:bye|good\s*bye|alvida|tata|see\s+you|बाय|अलविदा|टाटा)[\s!.,।]*$/iu.test(activeText)) {
+      return { text: replyLang === 'hindi' ? `बाय${greetName}! 👋 आपका दिन शुभ हो।` : `Bye${greetName}! 👋 Apna khayal rakhna, phir milte hain!`, source: 'Sahayak Chat' };
+    }
+    if (/^(?:ok+|okay|theek\s+hai|thik\s+hai|accha|achha|nice|cool|great|awesome|mast|badhiya|sahi|ओके|ठीक\s*है|अच्छा|मस्त|बढ़िया)[\s!.,।👍👌]*$/iu.test(activeText)) {
+      return { text: replyLang === 'hindi' ? 'ठीक है! 👍 जब भी ज़रूरत हो पूछें।' : 'Badhiya! 👍 Jab bhi kisi cheez ki zaroorat ho, seedha poochein.', source: 'Sahayak Chat' };
+    }
+    if (/bore\s+ho|sad\s+hoon|udas|tension|stress|stressed|थक|उदास|बोर\s*हो/i.test(activeText)) {
+      return {
+        text: `Chinta mat karo${greetName}! Ek gehri saans lo 💙 — agar mood fresh karna hai to:\n- \`joke\` — ek mast chutkula suno\n- \`shayari\` — motivation ke liye\n- \`quiz\` — dimaag refresh karne ke liye\n- \`Chai ke liye 5 minute ka timer lagao\` — chhota break le lo!`,
+        source: 'Sahayak Care',
+      };
+    }
+
+    // Dynamic Writing Studio
+    if (/birthday\s*wish|जन्मदिन/i.test(activeText)) {
+      const who = (activeText.match(/(?:for|dost|friend|liye|लिए)\s+([A-Za-z\u0900-\u097F]+)/i) || [])[1] || 'mere pyaare dost';
+      return { text: `### Birthday Wish\nJanamdin mubarak ho, **${who}**! 🎂🎉 Khush raho, swasth raho aur har sapna poora ho! ✨`, source: 'Writing Studio' };
+    }
+    if (/leave\s+application|chhutti|छुट्टी|leave\s+letter/i.test(activeText)) {
+      const reason = (activeText.match(/(?:reason|liye|because)\s+(.+)$/i) || [])[1] || 'personal work';
+      return { text: `### Leave Application\n**Subject:** Request for Leave — [Date]\n\nDear [Manager / Principal Name],\nI kindly request leave on **[Date]** due to **${reason}**. I will ensure my urgent work is handled before I step away.\n\nRegards,\n${state.prefs.userName || '[Your Name]'}`, source: 'Writing Studio' };
     }
     if (/job\s*application|cover\s*letter/i.test(activeLow)) {
       const role = (activeText.match(/(?:for|role|liye)\s+([A-Za-z0-9 \-]+)$/i) || [])[1] || 'this role';
-      return { text: `### Job Application\n**Subject:** Application for ${role} — ${state.prefs.userName || '[Your Name]'}\n\nDear Hiring Manager,\nI am excited to apply for the **${role}** role. Resume attached.\n\nBest regards,\n${state.prefs.userName || '[Your Name]'}`, source: 'Writing Studio' };
+      return { text: `### Job Application\n**Subject:** Application for ${role} — ${state.prefs.userName || '[Your Name]'}\n\nDear Hiring Manager,\nI am excited to apply for the **${role}** role. My resume is attached for your review. Looking forward to connecting.\n\nBest regards,\n${state.prefs.userName || '[Your Name]'}`, source: 'Writing Studio' };
     }
+    if (/apology\s*(?:email|mail|msg|message)|sorry\s+(?:email|message)/i.test(activeLow)) {
+      return { text: `### Apology Message\n**Subject:** Sincere Apologies\n\nHi [Name],\nI sincerely apologize for the delay/inconvenience caused. I am fixing this right away and will update you shortly.\n\nThank you for your patience,\n${state.prefs.userName || '[Your Name]'}`, source: 'Writing Studio' };
+    }
+    if (/(?:instagram|insta|reel|photo)\s*caption|caption\s*(?:likho|do|chahiye)/i.test(activeLow)) {
+      return { text: `### Instagram Captions\n- "Sapne bade rakho, mehnat chupchap karo. ✨🔥"\n- "Simple living, high focus, good vibes only. 🌿"\n- "Aaj ka version kal se behtar. 🚀"\n- "Silence + Consistency = Success. 💯"`, source: 'Writing Studio' };
+    }
+    if (/(?:thank\s*you|dhanyawad)\s*(?:email|mail|message|letter)/i.test(activeLow)) {
+      return { text: `### Thank-You Message\n**Subject:** Thank You!\n\nHi [Name],\nThank you so much for your time and support. I truly appreciate it!\n\nWarm regards,\n${state.prefs.userName || '[Your Name]'}`, source: 'Writing Studio' };
+    }
+
+    // Expanded Offline Coding Helper (works in ANY mode, prioritized in Coding mode!)
     if (/phone.*regex|indian.*mobile|password.*validat/i.test(activeLow)) {
       return { text: `### Indian Mobile Regex + Password Validator (JS)\n\`\`\`js\nconst indianPhoneRegex = /^(?:\\+91|91|0)?[6-9]\\d{9}$/;\nconst isStrongPw = (pw) => pw.length >= 8 && /[A-Z]/.test(pw) && /\\d/.test(pw) && /[^A-Za-z0-9]/.test(pw);\n\`\`\``, source: 'Coding Helper' };
+    }
+    if (/email.*regex|validate.*email/i.test(activeLow)) {
+      return { text: `### Email Validator Regex (JS)\n\`\`\`js\nconst emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/;\nconsole.log(emailRegex.test("user@example.com")); // true\n\`\`\``, source: 'Coding Helper' };
     }
     if (/fibonacci|prime/i.test(activeLow)) {
       return { text: `### Fibonacci & Prime Check (Python)\n\`\`\`python\ndef fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        yield a; a, b = b, a + b\ndef is_prime(x):\n    return x > 1 and all(x % i for i in range(2, int(x**0.5) + 1))\n\`\`\``, source: 'Coding Helper' };
     }
+    if (/debounce|throttle/i.test(activeLow)) {
+      return { text: `### Debounce Helper (JavaScript)\n\`\`\`js\nfunction debounce(fn, delay = 300) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), delay);\n  };\n}\n\`\`\``, source: 'Coding Helper' };
+    }
+    if (/palindrome|reverse\s+(?:a\s+)?string|factorial/i.test(activeLow)) {
+      return { text: `### String & Math Basics (JS)\n\`\`\`js\nconst reverseStr = (s) => [...s].reverse().join('');\nconst isPalindrome = (s) => { const c = s.toLowerCase().replace(/[^a-z0-9]/g, ''); return c === reverseStr(c); };\nconst factorial = (n) => (n <= 1 ? 1 : n * factorial(n - 1));\n\`\`\``, source: 'Coding Helper' };
+    }
+    if (/(?:fetch|api\s*call|async\s*await).*code|\bfetch\s*api\b/i.test(activeLow)) {
+      return { text: `### Async Fetch Pattern (JavaScript)\n\`\`\`js\nasync function getData(url) {\n  const res = await fetch(url);\n  if (!res.ok) throw new Error(\`HTTP \${res.status}\`);\n  return res.json();\n}\n\`\`\``, source: 'Coding Helper' };
+    }
+    if (/flexbox|css\s*grid|center\s*div|responsive\s*card/i.test(activeLow)) {
+      return { text: `### Responsive Grid & Centering (CSS)\n\`\`\`css\n.center { display: grid; place-items: center; min-height: 100svh; }\n.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }\n\`\`\``, source: 'Coding Helper' };
+    }
+    if (/\bsql\b|select\s+from|join\s+query|create\s+table/i.test(activeLow)) {
+      return { text: `### SQL Starter Queries\n\`\`\`sql\nCREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT, email TEXT UNIQUE);\nSELECT u.name, COUNT(o.id) AS orders\nFROM users u LEFT JOIN orders o ON o.user_id = u.id\nGROUP BY u.id;\n\`\`\``, source: 'Coding Helper' };
+    }
+    if (/\bgit\b\s+(?:commands?|help|undo|branch|push|code)/i.test(activeLow) || (mode === 'coding' && /^git$/i.test(activeLow))) {
+      return { text: `### Essential Git Commands\n\`\`\`bash\ngit status && git add -A\ngit commit -m "fix: update chat"\ngit checkout -b feature/my-branch\ngit push -u origin feature/my-branch\ngit restore --staged <file>   # unstage\n\`\`\``, source: 'Coding Helper' };
+    }
+    if (/localstorage\s*(?:code|crud|example)/i.test(activeLow)) {
+      return { text: `### localStorage Safe Helper (JS)\n\`\`\`js\nconst save = (k, v) => localStorage.setItem(k, JSON.stringify(v));\nconst load = (k, d = null) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };\n\`\`\``, source: 'Coding Helper' };
+    }
+
+    // Translator mode (offline phrase dict + online dictionary fallback for single words)
     if (activeLow.startsWith('translate') || mode === 'translator') {
       const cleaned = activeText.replace(/^(translate(?:\s+to\s+\w+)?\s*:?)/i, '').trim();
       let out = cleaned;
-      for (const [src, dst] of PHRASE_DICT) out = out.replace(new RegExp(`\\b${src}\\b`, 'ig'), dst);
-      return { text: `### Translation Helper\n- **Input:** ${cleaned}\n- **Output:** ${out}`, source: 'Translator' };
+      let changed = false;
+      for (const [src, dst] of PHRASE_DICT) {
+        const rx = hasDevanagari(src) ? new RegExp(src, 'g') : new RegExp(`\\b${src}\\b`, 'ig');
+        if (rx.test(out)) { out = out.replace(rx, dst); changed = true; }
+      }
+      if (!changed && /^[a-zA-Z-]{2,30}$/.test(cleaned)) {
+        const dictHit = await fetchFreeDict(cleaned);
+        if (dictHit && dictHit.text.startsWith('### ')) return dictHit;
+      }
+      return { text: `### Translation Helper\n- **Input:** ${cleaned}\n- **Output:** ${out}${changed ? '' : '\n*(Offline phrase dict mein exact match nahi mila — `/define <word>` try karein)*'}`, source: 'Translator' };
     }
 
+    // Auto Weather intent ("Delhi ka mausam", "weather in Mumbai", "lucknow weather")
+    const wxMatch = activeText.match(/(?:weather\s+(?:in|of|at|for)\s+([A-Za-z\s]{2,35})|([A-Za-z\s]{2,35})\s+(?:ka|ki)\s+(?:mausam|weather)|([A-Za-z\s]{2,35})\s+weather|mausam\s+([A-Za-z\s]{2,35}))/i);
+    if (wxMatch) {
+      const city = (wxMatch[1] || wxMatch[2] || wxMatch[3] || wxMatch[4] || '').trim();
+      if (city && !/^(aaj|kal|kaisa)$/i.test(city)) return await fetchFreeWeather(city);
+    }
+
+    // Auto Dictionary intent ("meaning of brave", "brave ka matlab")
+    const dictMatch = activeText.match(/(?:meaning\s+of\s+([a-zA-Z-]{2,30})|([a-zA-Z-]{2,30})\s+(?:ka\s+)?(?:meaning|matlab))/i);
+    if (dictMatch) return await fetchFreeDict(dictMatch[1] || dictMatch[2]);
+
+    // Auto Wikipedia factual Q&A ("what is X", "who is X", "X kya hai", "X kaun hai", "X के बारे में")
+    const wikiQ = activeText.match(/^(?:what\s+is|who\s+is|tell\s+me\s+about|explain)\s+(?:a\s+|an\s+|the\s+)?(.{2,60}?)\??$/i)
+      || activeText.match(/^(.{2,50}?)\s+(?:kya\s+hai|kya\s+hota\s+hai|kaun\s+hai|ke\s+baare\s+mein|के\s*बारे\s*में|क्या\s*है|कौन\s*है)\??$/i);
+    if (wikiQ) {
+      const topic = wikiQ[1].trim();
+      const wikiHit = await fetchFreeWiki(topic);
+      if (wikiHit) return wikiHit;
+    }
+
+    // Mode-aware friendly fallback (never dumps GST spam for normal messages!)
+    if (mode === 'coding') {
+      return {
+        text: replyLang === 'hindi'
+          ? `**Coding Mode:** *"${activeText}"* ke liye exact offline snippet abhi nahi mila.\n\nTry karein: \`phone regex\`, \`email regex\`, \`debounce\`, \`fetch api\`, \`palindrome\`, \`fibonacci\`, \`sql join\`, \`flexbox\`, \`git commands\`, \`/json\`, ya \`/regex\`.`
+          : `**Coding Mode:** *"${activeText}"* ka exact offline snippet abhi database mein nahi hai.\n\nTry karein: \`phone regex\`, \`email regex\`, \`debounce\`, \`fetch api\`, \`palindrome\`, \`fibonacci\`, \`sql join\`, \`flexbox\`, \`git commands\`, \`/json\`, ya \`/regex\`.`,
+        source: 'Coding Helper',
+      };
+    }
+    if (mode === 'writer') {
+      return {
+        text: `**Writing Mode:** *"${activeText}"* ke liye draft chahiye? Seedha likhein:\n- \`leave application reason fever\`\n- \`job application for Developer\`\n- \`birthday wish for Rahul\`\n- \`apology email\` ya \`instagram caption\``,
+        source: 'Writing Studio',
+      };
+    }
+    if (mode === 'study') {
+      return {
+        text: `**Study Mode:** Is topic par instant help:\n- \`12 ka pahada\` (koi bhi table)\n- \`HTML full form\` / \`what is photosynthesis\`\n- \`quiz\` ya \`flashcard pucho\``,
+        source: 'Study Helper',
+      };
+    }
     return {
-      text: `Main **100% offline, bina API** mode mein hoon${greetName}! Try karein: \`1000 mein 18% GST\` (phir *"usme 500 aur jod do"*), \`5 km mein kitne meter\`, \`100 dollar kitne rupaye\`, \`Chai ke liye 5 minute ka timer lagao\`, \`Mere tasks padh kar sunao\`, \`Good morning\`, ya \`/help\`!`,
-      source: 'Sahayak Offline',
+      text: replyLang === 'hindi'
+        ? `मैं **${activeText}** का सटीक जवाब अभी नहीं ढूंढ पाया${greetName} (ऑफलाइन / नो-API मोड)।\n\nआप ये पूछ सकते हैं:\n- **लाइव जानकारी:** \`Delhi ka mausam\` · \`/wiki Taj Mahal\` · \`/define brave\`\n- **रोज़मर्रा के काम:** \`kharcha add karo 250 chai\` · \`Chai 5m timer\` · \`12 ka pahada\`\n- **सभी कमांड्स:** \`/help\``
+        : replyLang === 'english'
+          ? `I couldn't find an exact offline answer for **"${activeText}"**${greetName} (zero-API mode).\n\nTry asking:\n- **Live lookup:** \`weather in Delhi\` · \`what is ISRO\` · \`meaning of resilient\`\n- **Daily helpers:** \`/calc 18% of 4500\` · \`/bill 250 8\` · \`/todo Buy milk\`\n- **All commands:** \`/help\``
+          : `**"${activeText}"** ka exact offline jawab abhi nahi mila${greetName} (bina API mode).\n\nTry karein:\n- **Live info:** \`Delhi ka mausam\` · \`what is Taj Mahal\` · \`meaning of brave\`\n- **Daily helpers:** \`kharcha add karo 250 chai\` · \`Chai 5m timer\` · \`12 ka pahada\`\n- **All commands:** \`/help\``,
+      source: 'Sahayak Chat',
     };
   }
 
@@ -1927,11 +2219,14 @@
   function renderMessages() {
     const chat = state.chats.find((c) => c.id === state.activeChatId);
     const list = $('#messages-list'); const empty = $('#empty-state');
+    const scroller = $('#messages-scroll');
     list.replaceChildren();
     if (!chat || !chat.messages.length) { empty.hidden = false; return; }
     empty.hidden = true;
     for (const msg of chat.messages) list.appendChild(buildMessageEl(msg));
-    $('#messages-scroll').scrollTop = $('#messages-scroll').scrollHeight;
+    const scrollEnd = () => { if (scroller) scroller.scrollTop = scroller.scrollHeight; };
+    scrollEnd();
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(scrollEnd);
   }
   function buildMessageEl(msg) {
     const row = document.createElement('div'); row.className = `msg-row ${msg.role}`;
@@ -1961,7 +2256,7 @@
       }
       bubble.appendChild(sr);
     }
-    if (msg.role === 'assistant') {
+    if (msg.role === 'assistant' && !msg.pending) {
       const acts = document.createElement('div'); acts.className = 'msg-actions';
       const cp = document.createElement('button'); cp.type = 'button'; cp.className = 'msg-action-btn'; cp.textContent = 'Copy';
       cp.onclick = () => navigator.clipboard?.writeText(msg.content).then(() => showToast('Copied!'));
@@ -1979,11 +2274,20 @@
     const chat = getActiveChat();
     if (!chat.messages.length) chat.title = (text || attachments[0]?.name || 'New Chat').slice(0, 40);
     chat.messages.push({ id: 'm_' + Date.now(), role: 'user', content: text, attachments: attachments.map((a) => ({ name: a.name, isImage: a.isImage, size: a.size })), ts: Date.now() });
+    const pendingId = 'p_' + Date.now();
+    chat.messages.push({ id: pendingId, role: 'assistant', content: 'Soch raha hoon…', source: 'Sahayak', pending: true, ts: Date.now() });
     $('#chat-input').value = '';
     const grow = $('.growable-textarea'); if (grow) grow.dataset.replicatedValue = '';
     state.pendingAttachments = []; renderAttachmentStrip(); hideSlashMenu();
+    renderChatList(); renderMessages();
 
-    const res = await runSmartAssistant(text, attachments, state.prefs.mode, state.prefs.language);
+    let res;
+    try {
+      res = await runSmartAssistant(text, attachments, state.prefs.mode, state.prefs.language);
+    } catch {
+      res = { text: 'Kuch technical error aaya — dubara try karein.', source: 'Sahayak Chat' };
+    }
+    chat.messages = chat.messages.filter((m) => m.id !== pendingId);
     chat.messages.push({ id: 'a_' + (Date.now() + 1), role: 'assistant', content: res.text, source: res.source, swatches: res.swatches || [], ts: Date.now() });
     chat.updatedAt = Date.now();
     saveJson(STORAGE_KEYS.chats, state.chats);

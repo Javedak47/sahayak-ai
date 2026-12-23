@@ -2,15 +2,16 @@
 
 Ek **bina API key**, offline-ready Hinglish, Hindi aur English **Voice Assistant + Daily Life OS + Insights + Installable PWA + Android APK** jo browser APIs aur `localStorage` par 100% free chalta hai.
 
-## Android APK Download (v4.0.0)
+## Android APK Download (v4.1.0)
 
-- **Direct Download (94 KB):** https://github.com/Javedak47/sahayak-ai/raw/main/releases/sahayak-ai-v4.0.apk
-- **Package:** `com.sahayakai.app` (`versionCode 4`, `minSdk 24` / Android 7.0+, `targetSdk 35` / Android 15)
-- **SHA-256:** `e103a0ff61e6ed43a3969ced296cb020234729075d5a6ee715314f1c010d4a5d`
+- **Direct Download (102 KB):** https://github.com/Javedak47/sahayak-ai/raw/main/releases/sahayak-ai-v4.1.apk
+- **Package:** `com.sahayakai.app` (`versionCode 5`, `minSdk 24` / Android 7.0+, `targetSdk 35` / Android 15 — installs right over v4.0.0!)
+- **SHA-256:** `fc013189aa1b5e4a4589e1611b695a29bc4099111a931e6d86e4d556fb8f76e9`
+- **v4.1.0 Chat Upgrade:** Hindi/Devanagari (`हेलो`, `नमस्ते`, `कैसे हो`, `मेरा नाम ... है`), direct free live HTTPS lookup inside APK (Open-Meteo weather, Hindi/English Wikipedia, Dictionary), mode-aware **Coding / Writing / Study / Translator** responses, multiplication tables (`12 ka pahada`), full forms, paheli, instant user bubble + thinking indicator, and smooth scroll fix.
 - **Install:** Phone par link tap karke APK download aur open karein; prompt aane par **"Install unknown apps"** allow karein.
 - **Native Bridge:** Android `SpeechRecognizer` (Hindi/English voice input), `TextToSpeech`, file/photo picker, aur `Downloads` folder mein CSV / JSON backup export included.
 
-## Phase-4 Insights, Backup, Stopwatch & PWA (v4.0.0)
+## Phase-4 Insights, Backup, Stopwatch & PWA (v4.1.0)
 
 - **7-Day Insights & Daily Report (`Insights & Backup` tab):**
   - Pure CSS **7-Day Spending Bar Chart**, **7-Day Habit Completion %**, **Best Streak**, **Tasks Done**, aur **Cards Mastered** counters.
