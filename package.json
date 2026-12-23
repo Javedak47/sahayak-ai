@@ -1,0 +1,18 @@
+{
+  "name": "sahayak-ai-offline-chatbot",
+  "version": "4.0.0",
+  "description": "Sahayak AI v4.0 — 100% free, zero-API-key Hinglish/Hindi/English Voice Assistant, Daily Life OS, 7-Day Insights, Backup/Restore, Stopwatch & Installable PWA.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

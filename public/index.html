@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sahayak AI v4.0 — Bina API Ka Voice Assistant &amp; Life OS</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <script>
+    try {
+      const saved = localStorage.getItem('sahayak-color-scheme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Workspace navigation">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/>
+            </svg>
+          </span>
+          <div class="brand-copy">
+            <span class="brand-name">Sahayak AI</span>
+            <span class="brand-tag">100% Free · Bina API</span>
+          </div>
+        </div>
+        <button type="button" id="sidebar-close-btn" class="icon-btn mobile-only" aria-label="Close sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <button type="button" id="new-chat-btn" class="new-chat-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        <span>New Chat</span>
+      </button>
+
+      <nav class="section-tabs" aria-label="App views">
+        <button type="button" class="nav-tab is-active" data-view="chat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Chat</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="voice">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          <span>Voice Assistant</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="tools">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Tools</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="notes">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Notes & Tasks</span>
+          <span id="tasks-badge" class="badge" hidden>0</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="life">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Kharcha &amp; Habits</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="templates">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Templates</span>
+        </button>
+      </nav>
+
+      <div class="history-section">
+        <div class="history-header">
+          <span class="history-title">Recent Chats</span>
+        </div>
+        <div class="history-search-wrap">
+          <label for="history-search" class="sr-only">Search conversations</label>
+          <input id="history-search" type="search" class="history-search" placeholder="Search chats...">
+        </div>
+        <ul id="chat-list" class="chat-list" aria-label="Chat history"></ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" id="engine-status-btn" class="engine-pill" command="show-modal" commandfor="settings-dialog">
+          <span class="status-dot is-live" id="engine-dot"></span>
+          <span id="engine-label">No API · Ready</span>
+        </button>
+        <button type="button" id="open-settings-btn" class="icon-btn" aria-label="Open settings" command="show-modal" commandfor="settings-dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="sidebar-open-btn" class="icon-btn mobile-only" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="topbar-title-group">
+            <h1 id="view-title" class="topbar-title">All-in-One Chat</h1>
+          </div>
+        </div>
+        <div class="topbar-controls">
+          <label for="mode-select" class="sr-only">Assistant mode</label>
+          <select id="mode-select" class="compact-select" title="Assistant Mode">
+            <option value="general">General</option>
+            <option value="coding">Coding</option>
+            <option value="writer">Writing</option>
+            <option value="translator">Translator</option>
+            <option value="study">Study & Quiz</option>
+            <option value="fun">Fun & Shayari</option>
+          </select>
+
+          <label for="lang-select" class="sr-only">Response language</label>
+          <select id="lang-select" class="compact-select" title="Language">
+            <option value="hinglish">Hinglish</option>
+            <option value="hindi">हिन्दी</option>
+            <option value="english">English</option>
+          </select>
+
+          <button type="button" id="export-chat-btn" class="icon-btn" title="Export chat as Markdown" aria-label="Export chat as Markdown">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- CHAT VIEW -->
+      <main id="view-chat" class="view-panel is-active">
+        <div id="messages-scroll" class="messages-scroll" role="log" aria-live="polite" aria-label="Conversation messages">
+          <div id="empty-state" class="empty-state">
+            <div class="empty-mark" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/>
+              </svg>
+            </div>
+            <h2 class="empty-heading">Namaste! Bina API ke sab kaam ready hai.</h2>
+            <p class="empty-sub">Math, EMI/SIP/GST, unit conversion (tola, bigha, USD/INR), writing, code snippets, quizzes, notes/tasks, voice aur photo/file analysis — sab bilkul free! Commands ke liye <code>/help</code> likhein.</p>
+            <div class="quick-grid">
+              <button type="button" class="quick-card" data-prompt="/calc 18% of 4500 + 4500">
+                <span class="quick-card-title">Math, GST, EMI & SIP</span>
+                <span class="quick-card-desc">Instant calculation, BMI, age & bill split</span>
+              </button>
+              <button type="button" class="quick-card" data-prompt="Ek polite leave application likho kal ki chhutti ke liye reason fever">
+                <span class="quick-card-title">Email, Wishes & Writing</span>
+                <span class="quick-card-desc">Applications, captions, resumes & essays</span>
+              </button>
+              <button type="button" class="quick-card" data-prompt="Indian phone number regex aur password validator JS code do">
+                <span class="quick-card-title">Coding Snippets</span>
+                <span class="quick-card-desc">JS, Python, SQL, HTML/CSS & Regex</span>
+              </button>
+              <button type="button" class="quick-card" data-prompt="/convert 100 USD to INR">
+                <span class="quick-card-title">Currency & Indian Units</span>
+                <span class="quick-card-desc">USD/INR, km/mi, tola, gaj, bigha</span>
+              </button>
+              <button type="button" class="quick-card" data-prompt="GK quiz shuru karo">
+                <span class="quick-card-title">Quiz, Jokes & Shayari</span>
+                <span class="quick-card-desc">Interactive quiz, coin toss, dice & picker</span>
+              </button>
+              <button type="button" class="quick-card" data-action="attach">
+                <span class="quick-card-title">Photo & File Analysis</span>
+                <span class="quick-card-desc">Color palette, CSV stats, JSON & code</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="messages-list" class="messages-list"></div>
+        </div>
+
+        <div class="composer-dock">
+          <div id="attachment-strip" class="attachment-strip" hidden></div>
+          <div id="slash-menu" class="slash-menu" hidden role="listbox" aria-label="Quick commands"></div>
+          <form id="chat-form" class="composer-form">
+            <input id="file-input" type="file" multiple accept="image/*,.txt,.md,.csv,.json,.js,.ts,.py,.html,.css,.sql,.xml,.log" hidden>
+            <button type="button" id="attach-btn" class="icon-btn composer-tool-btn" title="Attach image or file" aria-label="Attach image or file">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+            </button>
+            <label for="chat-input" class="sr-only">Message Sahayak AI</label>
+            <div class="growable-textarea" data-replicated-value="">
+              <textarea id="chat-input" rows="1" placeholder="Kuch bhi poochein ya / type karein commands ke liye..." autocomplete="off"></textarea>
+            </div>
+            <button type="button" id="voice-btn" class="icon-btn composer-tool-btn" title="Voice typing" aria-label="Start voice typing" aria-pressed="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </button>
+            <button type="submit" id="send-btn" class="send-btn" aria-label="Send message">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </form>
+          <p class="composer-hint">
+            <span id="status-hint">100% Free &amp; Bina API Key · Sab chats aur notes aapke browser mein safe rehte hain.</span>
+          </p>
+        </div>
+      </main>
+
+      <!-- TOOLS VIEW -->
+      <section id="view-tools" class="view-panel" hidden>
+        <div class="panel-scroll">
+          <div class="subtabs" role="tablist" aria-label="Smart tools">
+            <button type="button" class="subtab is-active" data-tool="calc" role="tab" aria-selected="true">Calc, EMI &amp; SIP</button>
+            <button type="button" class="subtab" data-tool="converter" role="tab" aria-selected="false">Unit &amp; Currency</button>
+            <button type="button" class="subtab" data-tool="timer" role="tab" aria-selected="false">Focus Timer</button>
+            <button type="button" class="subtab" data-tool="utils" role="tab" aria-selected="false">Password, JSON &amp; Text</button>
+          </div>
+
+          <div id="tool-calc" class="tool-pane is-active">
+            <div class="tool-grid">
+              <div class="card">
+                <h3>Scientific Calculator</h3>
+                <p class="card-desc">Supports <code>+ - * / % ^ ( ) sqrt() sin() cos() tan() log() ln() pi e</code></p>
+                <div class="field-row">
+                  <label for="calc-expr">Expression</label>
+                  <input id="calc-expr" type="text" placeholder="e.g. sqrt(144) + 15 * 8" autocomplete="off">
+                </div>
+                <div class="calc-pad" aria-label="Quick calculator buttons">
+                  <button type="button" data-calc="7">7</button><button type="button" data-calc="8">8</button><button type="button" data-calc="9">9</button><button type="button" data-calc="/">÷</button>
+                  <button type="button" data-calc="4">4</button><button type="button" data-calc="5">5</button><button type="button" data-calc="6">6</button><button type="button" data-calc="*">×</button>
+                  <button type="button" data-calc="1">1</button><button type="button" data-calc="2">2</button><button type="button" data-calc="3">3</button><button type="button" data-calc="-">−</button>
+                  <button type="button" data-calc="0">0</button><button type="button" data-calc=".">.</button><button type="button" data-calc="(">(</button><button type="button" data-calc="+">+</button>
+                  <button type="button" data-calc=")">)</button><button type="button" data-calc="sqrt(">√</button><button type="button" data-calc="^">^</button><button type="button" data-calc="CLEAR" class="btn-danger-soft">C</button>
+                </div>
+                <div class="action-row">
+                  <button type="button" id="calc-eval-btn" class="btn-primary">Calculate</button>
+                  <button type="button" id="calc-send-chat" class="btn-secondary">Send to Chat</button>
+                </div>
+                <div id="calc-output" class="result-box" aria-live="polite">Result yahan dikhega.</div>
+              </div>
+
+              <div class="card">
+                <h3>EMI, SIP &amp; GST Calculator</h3>
+                <div class="form-grid-2">
+                  <div class="field-row">
+                    <label for="emi-amount">Amount / Monthly SIP (₹)</label>
+                    <input id="emi-amount" type="number" value="500000" min="1">
+                  </div>
+                  <div class="field-row">
+                    <label for="emi-rate">Rate (% / yr)</label>
+                    <input id="emi-rate" type="number" value="9.5" step="0.1" min="0">
+                  </div>
+                  <div class="field-row">
+                    <label for="emi-months">Months</label>
+                    <input id="emi-months" type="number" value="36" min="1">
+                  </div>
+                  <div class="field-row">
+                    <label for="gst-rate">GST %</label>
+                    <select id="gst-rate">
+                      <option value="5">5%</option>
+                      <option value="12">12%</option>
+                      <option value="18" selected>18%</option>
+                      <option value="28">28%</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="action-row wrap-row">
+                  <button type="button" id="emi-calc-btn" class="btn-primary">EMI</button>
+                  <button type="button" id="sip-calc-btn" class="btn-secondary">SIP Returns</button>
+                  <button type="button" id="gst-calc-btn" class="btn-secondary">GST ±</button>
+                </div>
+                <div id="emi-output" class="result-box" aria-live="polite">EMI, SIP aur GST breakdown yahan dikhega.</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="tool-converter" class="tool-pane" hidden>
+            <div class="card narrow-card">
+              <h3>Unit &amp; Currency Converter</h3>
+              <p class="card-desc">Indian units (<code>tola</code>, <code>gaj</code>, <code>bigha</code>, <code>quintal</code>) + offline reference currency rates included.</p>
+              <div class="field-row">
+                <label for="conv-category">Category</label>
+                <select id="conv-category">
+                  <option value="currency">Currency (INR, USD, EUR, GBP, AED, SAR...)</option>
+                  <option value="length">Length (m, km, ft, in, mi)</option>
+                  <option value="weight">Weight (kg, g, tola, lb, quintal, ton)</option>
+                  <option value="area">Area (sqft, sqm, gaj, acre, hectare, bigha)</option>
+                  <option value="temp">Temperature (°C, °F, K)</option>
+                  <option value="data">Storage (B, KB, MB, GB, TB)</option>
+                  <option value="speed">Speed (km/h, m/s, mph)</option>
+                </select>
+              </div>
+              <div class="form-grid-3">
+                <div class="field-row">
+                  <label for="conv-val">Value</label>
+                  <input id="conv-val" type="number" value="100" step="any">
+                </div>
+                <div class="field-row">
+                  <label for="conv-from">From</label>
+                  <select id="conv-from"></select>
+                </div>
+                <div class="field-row">
+                  <label for="conv-to">To</label>
+                  <select id="conv-to"></select>
+                </div>
+              </div>
+              <div class="action-row">
+                <button type="button" id="conv-swap-btn" class="btn-secondary">Swap Units</button>
+                <button type="button" id="conv-send-chat" class="btn-primary">Share to Chat</button>
+              </div>
+              <div id="conv-output" class="result-box result-big" aria-live="polite">—</div>
+              <div class="rate-editor">
+                <span class="field-label">Edit Currency Rate (1 unit → ₹ INR, saved locally)</span>
+                <div class="rate-editor-row">
+                  <select id="rate-code-select" aria-label="Currency code">
+                    <option value="USD">USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="GBP">GBP (£)</option>
+                    <option value="AED">AED</option>
+                    <option value="SAR">SAR</option>
+                  </select>
+                  <input id="rate-inr-input" type="number" step="0.01" min="0.01" aria-label="Rate in INR">
+                  <button type="button" id="rate-save-btn" class="btn-secondary">Save Rate</button>
+                  <button type="button" id="rate-reset-btn" class="btn-secondary">Reset</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="tool-timer" class="tool-pane" hidden>
+            <div class="tool-grid">
+              <div class="card timer-card">
+                <h3>Focus &amp; Pomodoro Timer</h3>
+                <div class="preset-row">
+                  <button type="button" class="chip" data-timer-min="25">25 min Focus</button>
+                  <button type="button" class="chip" data-timer-min="5">5 min Break</button>
+                  <button type="button" class="chip" data-timer-min="15">15 min Sprint</button>
+                  <button type="button" class="chip" data-timer-min="1">1 min Test</button>
+                </div>
+                <div class="timer-display" id="timer-display" aria-live="off">25:00</div>
+                <div class="field-row inline-center">
+                  <label for="timer-label">Session task</label>
+                  <input id="timer-label" type="text" placeholder="e.g. Coding ya Study session">
+                </div>
+                <div class="action-row center-row">
+                  <button type="button" id="timer-start-btn" class="btn-primary">Start</button>
+                  <button type="button" id="timer-pause-btn" class="btn-secondary" disabled>Pause</button>
+                  <button type="button" id="timer-reset-btn" class="btn-secondary">Reset</button>
+                </div>
+                <p id="timer-status" class="muted-note">Timer complete hone par soft ringtone bajega.</p>
+              </div>
+
+              <div class="card">
+                <h3>Multiple Timers &amp; Alarms</h3>
+                <p class="card-desc">Ek saath 2-3 naam wale timers ya clock alarm chalayein (e.g. Chai 5m, Padhai 30m).</p>
+                <div class="form-grid-2">
+                  <div class="field-row">
+                    <label for="mt-label">Timer Name</label>
+                    <input id="mt-label" type="text" placeholder="e.g. Chai / Padhai">
+                  </div>
+                  <div class="field-row">
+                    <label for="mt-mins">Minutes</label>
+                    <input id="mt-mins" type="number" min="1" max="180" value="5">
+                  </div>
+                </div>
+                <div class="action-row wrap-row">
+                  <button type="button" id="mt-add-btn" class="btn-primary">Add Timer</button>
+                  <input id="alarm-time-input" type="time" aria-label="Alarm time" class="compact-time-input">
+                  <button type="button" id="alarm-add-btn" class="btn-secondary">Set Alarm</button>
+                </div>
+                <div id="timers-list-tools" class="timers-list" aria-live="polite"></div>
+              </div>
+
+              <div class="card">
+                <h3>Stopwatch &amp; Laps</h3>
+                <p class="card-desc">Workout, reading ya speed practice track karein — 100% offline.</p>
+                <div id="sw-display" class="sw-display" aria-live="off">00:00.0</div>
+                <div class="action-row center-row wrap-row">
+                  <button type="button" id="sw-start-btn" class="btn-primary">Start</button>
+                  <button type="button" id="sw-lap-btn" class="btn-secondary" disabled>Lap</button>
+                  <button type="button" id="sw-reset-btn" class="btn-secondary">Reset</button>
+                </div>
+                <ul id="sw-laps" class="sw-laps" aria-label="Stopwatch laps"></ul>
+              </div>
+            </div>
+          </div>
+
+          <div id="tool-utils" class="tool-pane" hidden>
+            <div class="tool-grid">
+              <div class="card">
+                <h3>Strong Password Generator</h3>
+                <div class="field-row">
+                  <label for="pw-len">Length: <strong id="pw-len-val">16</strong></label>
+                  <input id="pw-len" type="range" min="8" max="40" value="16">
+                </div>
+                <div class="check-row">
+                  <label><input type="checkbox" id="pw-upper" checked> ABC</label>
+                  <label><input type="checkbox" id="pw-num" checked> 123</label>
+                  <label><input type="checkbox" id="pw-sym" checked> !@#</label>
+                </div>
+                <div class="action-row">
+                  <button type="button" id="pw-gen-btn" class="btn-primary">Generate</button>
+                  <button type="button" id="pw-copy-btn" class="btn-secondary">Copy</button>
+                </div>
+                <div id="pw-output" class="result-box mono-box" aria-live="polite">—</div>
+              </div>
+
+              <div class="card">
+                <h3>Text, Base64 &amp; JSON Toolkit</h3>
+                <label for="text-util-input" class="sr-only">Text or JSON input</label>
+                <textarea id="text-util-input" rows="5" placeholder="Paste text ya JSON yahan..."></textarea>
+                <div class="action-row wrap-row">
+                  <button type="button" id="util-upper" class="btn-secondary">UPPER</button>
+                  <button type="button" id="util-lower" class="btn-secondary">lower</button>
+                  <button type="button" id="util-title" class="btn-secondary">Title Case</button>
+                  <button type="button" id="util-json" class="btn-primary">Format JSON</button>
+                  <button type="button" id="util-dedupe" class="btn-secondary">Clean Lines</button>
+                  <button type="button" id="util-stats" class="btn-secondary">Word Stats</button>
+                </div>
+                <div id="util-output" class="result-box" aria-live="polite">Stats ya formatted JSON yahan dikhega.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NOTES & TASKS VIEW -->
+      <section id="view-notes" class="view-panel" hidden>
+        <div class="panel-scroll">
+          <div class="card">
+            <div class="panel-header-row">
+              <div>
+                <h3>Notes &amp; Tasks Tracker</h3>
+                <p class="card-desc">Browser mein safe save rehte hain. Chat se bhi <code>/todo</code>, <code>/note</code> ya <code>/tasks</code> use karein.</p>
+              </div>
+              <button type="button" id="export-notes-btn" class="btn-secondary">Export .md</button>
+            </div>
+            <form id="item-form" class="item-form">
+              <div class="item-form-main">
+                <label for="item-text" class="sr-only">Note or task text</label>
+                <input id="item-text" type="text" placeholder="Naya task ya note likhein..." required>
+                <select id="item-type" aria-label="Item type">
+                  <option value="task">Task</option>
+                  <option value="note">Note</option>
+                </select>
+                <select id="item-priority" aria-label="Priority">
+                  <option value="medium">Medium</option>
+                  <option value="high">High</option>
+                  <option value="low">Low</option>
+                </select>
+                <input id="item-due" type="date" aria-label="Due date">
+                <button type="submit" class="btn-primary">Add</button>
+              </div>
+            </form>
+
+            <div class="filter-row">
+              <input id="item-search" type="search" placeholder="Search notes & tasks..." aria-label="Search notes and tasks">
+              <div class="preset-row">
+                <button type="button" class="chip is-active" data-filter="all">All</button>
+                <button type="button" class="chip" data-filter="task">Tasks</button>
+                <button type="button" class="chip" data-filter="note">Notes</button>
+                <button type="button" class="chip" data-filter="open">Pending</button>
+              </div>
+            </div>
+
+            <ul id="items-list" class="items-list" aria-label="Saved notes and tasks"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEMPLATES VIEW -->
+      <section id="view-templates" class="view-panel" hidden>
+        <div class="panel-scroll">
+          <div class="panel-header-row pad-bottom">
+            <div>
+              <h3>Prompt &amp; Action Templates</h3>
+              <p class="card-desc">Kisi bhi template par click karke chat mein instantly bhejein ya customize karein.</p>
+            </div>
+          </div>
+          <div id="templates-grid" class="templates-grid"></div>
+        </div>
+      </section>
+
+      <!-- VOICE ASSISTANT VIEW -->
+      <section id="view-voice" class="view-panel" hidden>
+        <div class="panel-scroll voice-scroll">
+          <div class="card voice-stage">
+            <div class="voice-status-row">
+              <span id="va-state-pill" class="va-state-pill">Ready · Tap mic to talk</span>
+              <div class="va-toggles">
+                <label class="toggle-line">
+                  <input type="checkbox" id="va-wake-toggle">
+                  <span>Wake Word ("Hey Sahayak")</span>
+                </label>
+                <label class="toggle-line">
+                  <input type="checkbox" id="va-handsfree-toggle">
+                  <span>Hands-free</span>
+                </label>
+                <label class="toggle-line">
+                  <input type="checkbox" id="va-sfx-toggle" checked>
+                  <span>Sound FX</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="va-orb-wrap">
+              <span class="va-ring" aria-hidden="true"></span>
+              <button type="button" id="va-orb-btn" class="va-orb" aria-label="Start or stop voice assistant" aria-pressed="false">
+                <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                  <line x1="12" y1="19" x2="12" y2="23"/>
+                  <line x1="8" y1="23" x2="16" y2="23"/>
+                </svg>
+              </button>
+            </div>
+
+            <div id="va-waveform" class="va-waveform" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <div id="va-transcript" class="va-transcript" aria-live="polite">Mic dabayein, "Hey Sahayak" bolein, ya Space hold karein…</div>
+            <div class="va-context-bar">
+              <button type="button" id="va-context-chip" class="context-chip" hidden title="Click to clear context memory">Last context: — ×</button>
+              <span class="kbd-hint"><kbd>Space</kbd> Hold karke baat karein (Walkie-Talkie)</span>
+            </div>
+            <div id="va-reply" class="va-reply" hidden></div>
+
+            <div class="action-row center-row wrap-row">
+              <button type="button" id="va-stop-btn" class="btn-secondary">Stop Speaking</button>
+              <button type="button" id="va-repeat-btn" class="btn-secondary">Repeat Last Reply</button>
+            </div>
+
+            <div class="va-samples" aria-label="Sample voice commands">
+              <button type="button" class="chip va-chip" data-voice-cmd="Good morning">Good morning</button>
+              <button type="button" class="chip va-chip" data-voice-cmd="1000 mein 18 percent GST">1000 + 18% GST</button>
+              <button type="button" class="chip va-chip" data-voice-cmd="Usme 500 aur jod do">+500 (follow-up)</button>
+              <button type="button" class="chip va-chip" data-voice-cmd="Uska aadha kitna hoga">Aadha (follow-up)</button>
+              <button type="button" class="chip va-chip" data-voice-cmd="100 dollar kitne rupaye hote hain">100 USD → INR</button>
+              <button type="button" class="chip va-chip" data-voice-cmd="5 km mein kitne meter">5 km → m</button>
+              <button type="button" class="chip va-chip" data-voice-cmd="Meri date of birth 15 August 1998 hai, meri umar kya hai">Age check</button>
+              <button type="button" class="chip va-chip" data-voice-cmd="Chai ke liye 5 minute ka timer lagao">Chai 5m timer</button>
+              <button type="button" class="chip va-chip" data-voice-cmd="Mere tasks padh kar sunao">Read tasks</button>
+              <button type="button" class="chip va-chip" data-voice-cmd="Pehla task complete mark karo">Complete 1st</button>
+            </div>
+          </div>
+
+          <div class="card" id="va-timers-card">
+            <div class="panel-header-row">
+              <h3>Active Timers &amp; Alarms</h3>
+              <button type="button" id="va-add-quick-timer" class="btn-secondary">+ 5m Chai Timer</button>
+            </div>
+            <div id="timers-list-voice" class="timers-list" aria-live="polite"></div>
+          </div>
+
+          <div class="card">
+            <h3>Custom Voice Shortcuts / Macros</h3>
+            <p class="card-desc">Apna custom command banayein. Multiple actions ke liye <code>;</code> se alag karein (tokens: <code>date</code>, <code>time</code>, <code>tasks</code>, <code>expense</code>, <code>habits</code>, <code>notes</code>, <code>timers</code>, <code>joke</code>, <code>shayari</code>, <code>timer:25:Focus</code>, ya apna message).</p>
+            <form id="macro-form" class="macro-form">
+              <div class="macro-form-row">
+                <label for="macro-trigger" class="sr-only">Trigger phrase</label>
+                <input id="macro-trigger" type="text" placeholder="Trigger (e.g. Mera routine)" required>
+                <label for="macro-actions" class="sr-only">Actions</label>
+                <input id="macro-actions" type="text" placeholder="Actions (e.g. date; time; tasks; timers)" required>
+                <button type="submit" class="btn-primary">Add Macro</button>
+              </div>
+            </form>
+            <ul id="macro-list" class="macro-list" aria-label="Saved voice shortcuts"></ul>
+          </div>
+
+          <div class="card">
+            <h3>Voice Settings</h3>
+            <div class="form-grid-2">
+              <div class="field-row">
+                <label for="va-lang-select">Listening Language</label>
+                <select id="va-lang-select">
+                  <option value="hi-IN">Hindi / Hinglish (hi-IN)</option>
+                  <option value="en-IN">English India (en-IN)</option>
+                  <option value="en-US">English US (en-US)</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <label for="va-voice-select">Speaker Voice</label>
+                <select id="va-voice-select"></select>
+              </div>
+              <div class="field-row">
+                <label for="va-rate-range">Speed: <strong id="va-rate-val">1.0x</strong></label>
+                <input id="va-rate-range" type="range" min="0.8" max="1.4" step="0.1" value="1">
+              </div>
+              <div class="field-row">
+                <label for="va-pitch-range">Pitch: <strong id="va-pitch-val">1.0</strong></label>
+                <input id="va-pitch-range" type="range" min="0.8" max="1.2" step="0.1" value="1">
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="panel-header-row">
+              <h3>Recent Voice Log</h3>
+              <button type="button" id="va-open-chat-btn" class="btn-secondary">Open in Chat</button>
+            </div>
+            <ul id="va-log" class="va-log"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIFE OS: KHARCHA, HABITS & FLASHCARDS VIEW -->
+      <section id="view-life" class="view-panel" hidden>
+        <div class="panel-scroll">
+          <div class="subtabs" role="tablist" aria-label="Life OS tools">
+            <button type="button" class="subtab life-subtab is-active" data-life="expense" role="tab" aria-selected="true">Kharcha &amp; Budget</button>
+            <button type="button" class="subtab life-subtab" data-life="habits" role="tab" aria-selected="false">Habit Streaks</button>
+            <button type="button" class="subtab life-subtab" data-life="cards" role="tab" aria-selected="false">Study Flashcards</button>
+            <button type="button" class="subtab life-subtab" data-life="insights" role="tab" aria-selected="false">Insights &amp; Backup</button>
+            <button type="button" id="notif-perm-btn" class="btn-secondary" style="margin-left:auto">Enable Alerts</button>
+          </div>
+
+          <!-- EXPENSE & BUDGET -->
+          <div id="life-expense" class="life-pane is-active">
+            <div class="card">
+              <div class="panel-header-row">
+                <div>
+                  <h3>Kharcha &amp; Budget Tracker (₹)</h3>
+                  <p class="card-desc">Voice se bhi bolein: <code>kharcha add karo 250 chai</code> ya <code>aaj ka kharcha batao</code></p>
+                </div>
+                <button type="button" id="exp-export-btn" class="btn-secondary">Export CSV</button>
+              </div>
+
+              <div class="kpi-grid">
+                <div class="kpi-card">
+                  <div class="kpi-label">Month Income</div>
+                  <div id="kpi-income" class="kpi-val is-income">₹0</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-label">Month Expense</div>
+                  <div id="kpi-expense" class="kpi-val is-expense">₹0</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-label">Balance</div>
+                  <div id="kpi-balance" class="kpi-val">₹0</div>
+                </div>
+              </div>
+
+              <div class="budget-bar-wrap">
+                <div class="panel-header-row">
+                  <span id="budget-label" class="card-desc">Monthly Budget: ₹15,000</span>
+                  <div class="rate-editor-row">
+                    <label for="budget-input" class="sr-only">Monthly budget limit</label>
+                    <input id="budget-input" type="number" min="100" value="15000" aria-label="Monthly budget in INR">
+                    <button type="button" id="budget-save-btn" class="btn-secondary">Set Budget</button>
+                  </div>
+                </div>
+                <div class="budget-track"><div id="budget-fill" class="budget-fill"></div></div>
+              </div>
+
+              <form id="exp-form">
+                <div class="exp-form-row">
+                  <select id="exp-type" aria-label="Transaction type">
+                    <option value="expense">Expense</option>
+                    <option value="income">Income</option>
+                  </select>
+                  <input id="exp-amount" type="number" min="1" step="0.01" placeholder="₹ Amount" required>
+                  <select id="exp-cat" aria-label="Category">
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Health">Health</option>
+                    <option value="Study">Study</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <input id="exp-note" type="text" placeholder="Note (e.g. Chai snacks / Petrol)">
+                  <button type="submit" class="btn-primary">Add</button>
+                </div>
+              </form>
+
+              <div id="cat-bars" class="cat-bars"></div>
+              <div class="tx-filter-row">
+                <label for="tx-search" class="sr-only">Search transactions</label>
+                <input id="tx-search" type="search" placeholder="Transactions search karein...">
+                <label for="tx-cat-filter" class="sr-only">Filter category</label>
+                <select id="tx-cat-filter" aria-label="Filter by category">
+                  <option value="all">All Categories</option>
+                  <option value="Food">Food</option>
+                  <option value="Travel">Travel</option>
+                  <option value="Bills">Bills</option>
+                  <option value="Shopping">Shopping</option>
+                  <option value="Health">Health</option>
+                  <option value="Study">Study</option>
+                  <option value="Salary">Salary</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <ul id="tx-list" class="tx-list" aria-label="Recent transactions"></ul>
+            </div>
+          </div>
+
+          <!-- HABITS -->
+          <div id="life-habits" class="life-pane" hidden>
+            <div class="card">
+              <div class="panel-header-row">
+                <div>
+                  <h3>Daily Habit &amp; Streak Tracker</h3>
+                  <p class="card-desc">Voice command: <code>paani habit done</code> ya <code>habit status batao</code></p>
+                </div>
+                <span id="habit-today-label" class="tag">Today</span>
+              </div>
+              <form id="habit-form" class="macro-form-row">
+                <label for="habit-input" class="sr-only">New habit</label>
+                <input id="habit-input" type="text" placeholder="Nayi habit (e.g. 20 min Reading)" required style="grid-column: span 2;">
+                <button type="submit" class="btn-primary">Add Habit</button>
+              </form>
+              <ul id="habit-list" class="habit-list" aria-label="Daily habits"></ul>
+            </div>
+          </div>
+
+          <!-- FLASHCARDS -->
+          <div id="life-cards" class="life-pane" hidden>
+            <div class="card">
+              <div class="panel-header-row">
+                <div>
+                  <h3>Offline Study Flashcards</h3>
+                  <p class="card-desc">Card par click karke answer flip karein! Voice: <code>flashcard pucho</code></p>
+                </div>
+                <span id="fc-progress" class="tag">1 / 6</span>
+              </div>
+              <div id="fc-stage" class="flashcard-stage" role="button" tabindex="0" aria-label="Flip flashcard">
+                <span id="fc-side" class="fc-badge">Question · Tap to Flip</span>
+                <div id="fc-text" class="fc-text">—</div>
+              </div>
+              <div class="action-row center-row wrap-row">
+                <button type="button" id="fc-prev-btn" class="btn-secondary">Prev</button>
+                <button type="button" id="fc-flip-btn" class="btn-primary">Show Answer</button>
+                <button type="button" id="fc-know-btn" class="btn-secondary">Got It ✅</button>
+                <button type="button" id="fc-next-btn" class="btn-secondary">Next</button>
+                <button type="button" id="fc-shuffle-btn" class="btn-secondary">Shuffle</button>
+                <button type="button" id="fc-weak-btn" class="btn-secondary">Weakest First</button>
+                <button type="button" id="fc-del-btn" class="btn-danger-soft">Delete Card</button>
+              </div>
+              <form id="fc-form" class="macro-form-row">
+                <input id="fc-q-input" type="text" placeholder="Naya Question..." required>
+                <input id="fc-a-input" type="text" placeholder="Answer..." required>
+                <button type="submit" class="btn-primary">Add Card</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- INSIGHTS & BACKUP -->
+          <div id="life-insights" class="life-pane" hidden>
+            <div class="card">
+              <div class="panel-header-row">
+                <div>
+                  <h3>7-Day Insights &amp; Daily Report</h3>
+                  <p class="card-desc">Voice command: <code>meri report batao</code> ya <code>weekly summary</code></p>
+                </div>
+                <button type="button" id="ins-copy-btn" class="btn-primary">Copy Report</button>
+              </div>
+              <div class="kpi-grid">
+                <div class="kpi-card">
+                  <div class="kpi-label">7-Day Habit Rate</div>
+                  <div id="ins-habit-pct" class="kpi-val is-income">0%</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-label">Best Streak</div>
+                  <div id="ins-streak" class="kpi-val">0d</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-label">Tasks Done</div>
+                  <div id="ins-tasks" class="kpi-val">0/0</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-label">Cards Mastered</div>
+                  <div id="ins-cards" class="kpi-val">0</div>
+                </div>
+              </div>
+              <div class="field-row">
+                <span class="field-label">Last 7 Days Spending (₹)</span>
+                <div id="ins-chart" class="chart-7d" aria-label="7-day spending chart"></div>
+              </div>
+              <div class="field-row">
+                <span class="field-label">Full JSON Backup &amp; Restore (All Chats, Notes, Expenses, Habits, Cards, Macros)</span>
+                <div class="backup-row">
+                  <button type="button" id="ins-backup-btn" class="btn-secondary">Export Backup JSON</button>
+                  <button type="button" id="ins-restore-btn" class="btn-secondary">Restore Backup JSON</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Settings Dialog (No API key fields!) -->
+  <dialog id="settings-dialog" closedby="any" aria-labelledby="settings-title">
+    <div class="dialog-header">
+      <h1 id="settings-title">Settings</h1>
+      <button type="button" class="icon-btn" command="close" commandfor="settings-dialog" aria-label="Close settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <form method="dialog" class="dialog-body">
+      <div class="field-row">
+        <span class="field-label">Appearance</span>
+        <div class="segmented" role="radiogroup" aria-label="Color theme">
+          <label><input type="radio" name="theme" value="system"> <span id="theme-system-label">System</span></label>
+          <label><input type="radio" name="theme" value="light"> <span>Light</span></label>
+          <label><input type="radio" name="theme" value="dark"> <span>Dark</span></label>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <label for="user-name-input">Aapka Naam (optional memory)</label>
+        <input id="user-name-input" type="text" placeholder="e.g. Rahul / Priya" autocomplete="off">
+      </div>
+
+      <div class="field-row">
+        <label for="voice-lang-select">Voice Input Language</label>
+        <select id="voice-lang-select">
+          <option value="hi-IN">Hindi / Hinglish (hi-IN)</option>
+          <option value="en-IN">English India (en-IN)</option>
+          <option value="en-US">English US (en-US)</option>
+        </select>
+      </div>
+
+      <label class="toggle-line">
+        <input type="checkbox" id="autospeak-toggle">
+        <span>Auto read aloud assistant replies</span>
+      </label>
+
+      <div class="field-row">
+        <span class="field-label">Data Backup &amp; Restore (100% Local JSON)</span>
+        <div class="backup-row">
+          <button type="button" id="backup-export-btn" class="btn-secondary">Export All Data</button>
+          <button type="button" id="backup-import-btn" class="btn-secondary">Import Backup</button>
+          <input type="file" id="backup-file-input" accept="application/json,.json" hidden>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <button type="button" id="clear-data-btn" class="btn-danger-soft">Clear Local Chats</button>
+        <div class="dialog-footer-right">
+          <button value="cancel" class="btn-secondary">Cancel</button>
+          <button value="save" class="btn-primary" id="save-settings-btn" autofocus>Save</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <div class="dialog-header">
+      <h1 id="confirm-title">Confirm Action</h1>
+    </div>
+    <div class="dialog-body">
+      <p id="confirm-message">Kya aap sab local chats delete karna chahte hain? Notes &amp; Tasks safe rahenge.</p>
+      <form method="dialog" class="dialog-footer">
+        <div class="dialog-footer-right" style="margin-left:auto">
+          <button value="cancel" class="btn-secondary" autofocus>Cancel</button>
+          <button value="confirm" class="btn-danger">Delete</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>
